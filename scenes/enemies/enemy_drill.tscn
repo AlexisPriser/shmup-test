@@ -1,0 +1,32 @@
+[gd_scene load_steps=5 format=3 uid="uid://dy4t5oo5u2lkw"]
+
+[ext_resource type="PackedScene" uid="uid://b2ahafum2y18s" path="res://scenes/enemies/enemy.tscn" id="1_26uu4"]
+[ext_resource type="Script" uid="uid://c5r1c075fui4g" path="res://scenes/enemies/enemy_drill.gd" id="2_twel4"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_26uu4"]
+size = Vector2(11.000002, 10.765063)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_twel4"]
+size = Vector2(10.8494835, 10.7749)
+
+[node name="enemy" instance=ExtResource("1_26uu4")]
+script = ExtResource("2_twel4")
+
+[node name="AnimatedSprite2D" parent="." index="0"]
+animation = &"drill"
+autoplay = "drill"
+frame_progress = 0.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." index="4" groups=["enemy_shield"]]
+position = Vector2(-4, 6.8983836)
+rotation = 1.5707964
+scale = Vector2(0.99999994, 0.99999994)
+skew = 0.7330383
+shape = SubResource("RectangleShape2D_26uu4")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="." index="5" groups=["enemy_shield"]]
+position = Vector2(3.996344, 7.0296483)
+rotation = 1.5707964
+scale = Vector2(0.9999998, 0.9999999)
+skew = -0.7330384
+shape = SubResource("RectangleShape2D_twel4")

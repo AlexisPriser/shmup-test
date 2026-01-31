@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=3 uid="uid://dft5lklw3obtc"]
+
+[ext_resource type="PackedScene" uid="uid://c66pdthmlitwi" path="res://scenes/explosions/explosion.tscn" id="1_ox0x8"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ox0x8"]
+radius = 26.0
+
+[node name="explosion" instance=ExtResource("1_ox0x8")]
+
+[node name="AnimatedSprite2D" parent="." index="0"]
+animation = &"super_explosion"
+autoplay = "super_explosion"
+
+[node name="hurtbox" parent="." index="1"]
+shape = SubResource("CircleShape2D_ox0x8")

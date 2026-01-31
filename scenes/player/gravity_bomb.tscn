@@ -1,0 +1,76 @@
+[gd_scene load_steps=12 format=3 uid="uid://dscat1ml81pk0"]
+
+[ext_resource type="Script" uid="uid://cijfcorgmbmr7" path="res://scenes/player/gravity_bomb.gd" id="1_pjfta"]
+[ext_resource type="Texture2D" uid="uid://500lla4p74ga" path="res://sprites/explosion/big_holy_explosion.png" id="2_0nj6d"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0nj6d"]
+atlas = ExtResource("2_0nj6d")
+region = Rect2(384, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4n5n1"]
+atlas = ExtResource("2_0nj6d")
+region = Rect2(320, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m4j1v"]
+atlas = ExtResource("2_0nj6d")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fehm0"]
+atlas = ExtResource("2_0nj6d")
+region = Rect2(448, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4atkq"]
+atlas = ExtResource("2_0nj6d")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yfxfw"]
+atlas = ExtResource("2_0nj6d")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mauef"]
+atlas = ExtResource("2_0nj6d")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lyqm3"]
+atlas = ExtResource("2_0nj6d")
+region = Rect2(256, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_2omyx"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0nj6d")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4n5n1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m4j1v")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fehm0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4atkq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yfxfw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mauef")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lyqm3")
+}],
+"loop": true,
+"name": &"default",
+"speed": 32.0
+}]
+
+[node name="GravityBomb" type="Node2D"]
+script = ExtResource("1_pjfta")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_2omyx")
+autoplay = "default"
+frame_progress = 0.115477994

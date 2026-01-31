@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://b6j0yn7mjoih1"]
+
+[ext_resource type="PackedScene" uid="uid://b2ahafum2y18s" path="res://scenes/enemies/enemy.tscn" id="1_3830d"]
+[ext_resource type="Script" uid="uid://b4fwwcy24bcmn" path="res://scenes/enemies/enemy_basic.gd" id="2_haaaj"]
+
+[node name="enemy" instance=ExtResource("1_3830d")]
+script = ExtResource("2_haaaj")
+
+[node name="AnimatedSprite2D" parent="." index="0"]
+frame_progress = 0.0

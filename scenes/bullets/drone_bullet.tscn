@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=3 uid="uid://bx47l2g87ecf4"]
+
+[ext_resource type="PackedScene" uid="uid://bln0e8qlm27em" path="res://scenes/bullets/bullet.tscn" id="1_eykxe"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_eykxe"]
+size = Vector2(20, 8)
+
+[node name="bullet" groups=["player_bullet"] instance=ExtResource("1_eykxe")]
+
+[node name="hurtbox" parent="." index="0"]
+shape = SubResource("RectangleShape2D_eykxe")
+
+[node name="AnimatedSprite2D" parent="." index="1"]
+animation = &"player_bullet3"
+autoplay = "player_bullet3"
+frame_progress = 0.0

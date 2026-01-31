@@ -1,0 +1,11 @@
+[gd_scene load_steps=3 format=3 uid="uid://cfok22sqo2e6e"]
+
+[ext_resource type="PackedScene" uid="uid://bln0e8qlm27em" path="res://scenes/bullets/bullet.tscn" id="1_om8qi"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_om8qi"]
+size = Vector2(20, 14)
+
+[node name="bullet" groups=["player_bullet"] instance=ExtResource("1_om8qi")]
+
+[node name="hurtbox" parent="." index="0"]
+shape = SubResource("RectangleShape2D_om8qi")
