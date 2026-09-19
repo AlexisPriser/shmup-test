@@ -6,6 +6,7 @@ var angle=0
 
 var drone = preload("res://scenes/player/player_drone.tscn")
 var bullet=preload("res://scenes/bullets/player_bullet.tscn")
+var homing_lazer=preload("res://scenes/bullets/homing_lazer.tscn")
 var gravity_bomb=preload("res://scenes/player/gravity_bomb.tscn")
 var gb=null
 var shoot_offset=20
@@ -13,6 +14,9 @@ var shoot_offset=20
 var side="player"
 
 var hp=100
+
+var _delta=0
+
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -24,11 +28,13 @@ func _ready() -> void:
 		get_parent().add_child(d_i)
 		d_i.number=i
 		d_i.summoner=self
-		
+	
+	
 	pass # Replace with function body.
 	
-func hit(val)-> void:
+func hit(val,velocity,delta)-> void:
 	hp-=val
+	#dir+=velocity
 
 func _input(event):
 	# Getting the movement of the mouse so the sprite can follow its position.
@@ -44,15 +50,20 @@ func _input(event):
 var target = Vector2.ZERO
 
 func _physics_process(delta):
+	_delta=delta
 	look_at(get_global_mouse_position())
 	var velocity = Vector2.ZERO
 	var mouse = get_global_mouse_position()
 	var dir=(mouse-position).normalized()
 	if Input.is_action_just_pressed("special"): # when click Left mouse button
-		if !is_instance_valid(gb):
-			gb=gravity_bomb.instantiate()
-			get_parent().add_child(gb)
-			gb.summoner=self
+		
+		var b_array=util.shockwave_shot(homing_lazer,100,0.1,position,0,dir,10,self,side)
+		#for b in b_array:
+			#b.reparent(metaball_access)
+		#if !is_instance_valid(gb):
+			#gb=gravity_bomb.instantiate()
+			#get_parent().add_child(gb)
+			#gb.summoner=self
 	#if global_position.distance_to(target) > 5:
 		#position=mouse
 		#position.move_toward(mouse,position.distance_to(target)/2.0)
@@ -60,8 +71,8 @@ func _physics_process(delta):
 		var o_m=6
 		var a1=Vector2.from_angle(rotation+deg_to_rad(90))*o_m
 		var a2=Vector2.from_angle(rotation+deg_to_rad(-90))*o_m
-		util.shoot_bullet(bullet,position+a1,shoot_offset,dir,600,self,side)
-		util.shoot_bullet(bullet,position+a2,shoot_offset,dir,600,self,side)
+		util.shoot_bullet(bullet,position+a1,shoot_offset,dir,10,self,side)
+		util.shoot_bullet(bullet,position+a2,shoot_offset,dir,10,self,side)
 		#b1.scale.x=-1
 
 	if Input.is_action_pressed("up"):
@@ -73,7 +84,7 @@ func _physics_process(delta):
 	if Input.is_action_pressed("right"):
 		velocity+=Vector2.RIGHT
 	
-	position=position.move_toward(position+velocity*speed,velocity.length()*speed)
+	position=util.move(position,velocity,speed,delta)
 	
 	#var velocity = Vector2.ZERO # The player's movement vector.
 	pass

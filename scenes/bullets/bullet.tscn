@@ -1,4 +1,4 @@
-[gd_scene load_steps=37 format=3 uid="uid://bln0e8qlm27em"]
+[gd_scene format=3 uid="uid://bln0e8qlm27em"]
 
 [ext_resource type="Texture2D" uid="uid://kcawtoh63uju" path="res://sprites/bullet/enemy_bullet.png" id="1_mkf8s"]
 [ext_resource type="Script" uid="uid://6ubt1f383xvj" path="res://scenes/bullets/bullet.gd" id="1_y25gk"]
@@ -237,23 +237,23 @@ animations = [{
 "speed": 5.0
 }]
 
-[node name="bullet" type="Area2D" groups=["bullet"]]
+[node name="bullet" type="Area2D" unique_id=1393502393 groups=["bullet"]]
 collision_layer = 0
 collision_mask = 0
 script = ExtResource("1_y25gk")
 metadata/_edit_group_ = true
 
-[node name="hurtbox" type="CollisionShape2D" parent="."]
+[node name="hurtbox" type="CollisionShape2D" parent="." unique_id=656322442]
 shape = SubResource("CircleShape2D_eoqba")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=559374912]
 rotation = 1.5707964
 sprite_frames = SubResource("SpriteFrames_7vxoj")
 animation = &"en_slow_bullet"
 autoplay = "player_bullet2"
 
-[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="."]
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=1353759301]
 
 [connection signal="area_entered" from="." to="." method="_on_area_entered"]
-[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="screen_entered" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_entered"]
 [connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]

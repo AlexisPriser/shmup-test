@@ -19,6 +19,8 @@ var attack_delay=0.1
 var wakeup_time=0.2
 var lock_on_target=true;
 var attacking=false;
+var lockon_coef=1
+var speed=0
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -26,8 +28,9 @@ func _ready() -> void:
 	$Timer_until_attack.start(wakeup_time)
 	pass # Replace with function body.
 
-func hit(val)-> void:
+func hit(val,velocity,delta)-> void:
 	hp-=val
+	position=util.move(position,velocity,velocity.length(),delta)
 	
 func death()->void:
 	var explo=explosion.instantiate()
@@ -45,7 +48,7 @@ func _attack()->void:
 func _process(delta: float) -> void:
 	
 	if is_instance_valid(target) && lock_on_target:
-		dir=(target_pos-position).normalized()
+		dir=lerp(dir,(target_pos-position).normalized(),delta*lockon_coef)
 		rotation=(dir*10).angle()-deg_to_rad(90)
 		target_pos=target.position
 	if hp<=0:
@@ -58,7 +61,14 @@ func _on_area_entered(area: Area2D) -> void:
 
 
 func _on_timer_timeout() -> void:
-	$Timer_until_attack.start(attack_delay)
+	$Timer_until_attack.stop()
+	$Timer_attack.start(attack_delay)
+	if is_instance_valid(target):
+		_attack()
+	pass # Replace with function body.
+
+
+func _on_timer_attack_timeout() -> void:
 	if is_instance_valid(target):
 		_attack()
 	pass # Replace with function body.

@@ -1,8 +1,0 @@
-[gd_scene load_steps=2 format=3 uid="uid://djru0s0caclbc"]
-
-[ext_resource type="Script" uid="uid://bw0bwipngfbcv" path="res://node_2d.gd" id="1_epypp"]
-
-[node name="Node" type="Node"]
-script = ExtResource("1_epypp")
-
-[connection signal="ready" from="." to="." method="_on_ready"]

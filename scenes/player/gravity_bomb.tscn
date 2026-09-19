@@ -1,4 +1,4 @@
-[gd_scene load_steps=12 format=3 uid="uid://dscat1ml81pk0"]
+[gd_scene format=3 uid="uid://dscat1ml81pk0"]
 
 [ext_resource type="Script" uid="uid://cijfcorgmbmr7" path="res://scenes/player/gravity_bomb.gd" id="1_pjfta"]
 [ext_resource type="Texture2D" uid="uid://500lla4p74ga" path="res://sprites/explosion/big_holy_explosion.png" id="2_0nj6d"]
@@ -67,10 +67,10 @@ animations = [{
 "speed": 32.0
 }]
 
-[node name="GravityBomb" type="Node2D"]
+[node name="GravityBomb" type="Node2D" unique_id=1403292862]
 script = ExtResource("1_pjfta")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1682785682]
 sprite_frames = SubResource("SpriteFrames_2omyx")
 autoplay = "default"
 frame_progress = 0.115477994

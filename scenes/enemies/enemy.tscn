@@ -1,4 +1,4 @@
-[gd_scene load_steps=19 format=3 uid="uid://b2ahafum2y18s"]
+[gd_scene format=3 uid="uid://b2ahafum2y18s"]
 
 [ext_resource type="Script" uid="uid://dku4ma4rfnak7" path="res://scenes/enemies/enemy.gd" id="1_4ra3w"]
 [ext_resource type="Texture2D" uid="uid://b8jjbej253di4" path="res://sprites/npc/enemy_ship_attack.png" id="1_md0e3"]
@@ -108,27 +108,28 @@ animations = [{
 }]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_kdubu"]
-radius = 13.0
-height = 34.0
+radius = 12.0
+height = 24.0
 
-[node name="enemy" type="Area2D"]
+[node name="enemy" type="Area2D" unique_id=1059097592 groups=["enemy"]]
 collision_layer = 4
 collision_mask = 2
 script = ExtResource("1_4ra3w")
 metadata/_edit_group_ = true
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1934673307]
 sprite_frames = SubResource("SpriteFrames_nr8wp")
 animation = &"basic_idle"
 autoplay = "basic_idle"
 frame_progress = 0.10645032
 
-[node name="hurtbox" type="CollisionShape2D" parent="." groups=["enemy"]]
+[node name="hurtbox" type="CollisionShape2D" parent="." unique_id=1701361138]
 shape = SubResource("CapsuleShape2D_kdubu")
 
-[node name="Timer_until_attack" type="Timer" parent="."]
+[node name="Timer_until_attack" type="Timer" parent="." unique_id=1020254162]
 
-[node name="Timer_attack" type="Timer" parent="."]
+[node name="Timer_attack" type="Timer" parent="." unique_id=1646053248]
 
 [connection signal="area_entered" from="." to="." method="_on_area_entered"]
 [connection signal="timeout" from="Timer_until_attack" to="." method="_on_timer_timeout"]
+[connection signal="timeout" from="Timer_attack" to="." method="_on_timer_attack_timeout"]

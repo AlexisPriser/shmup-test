@@ -1,4 +1,4 @@
-[gd_scene load_steps=19 format=3 uid="uid://d1hjxupyegbpe"]
+[gd_scene format=3 uid="uid://d1hjxupyegbpe"]
 
 [ext_resource type="Texture2D" uid="uid://dnby7f5mkjfbt" path="res://sprites/player/player_ship_barrelroll.png" id="1_g2els"]
 [ext_resource type="Script" uid="uid://bgx5u5au8v17d" path="res://scenes/player/player.gd" id="1_qhqgy"]
@@ -110,17 +110,21 @@ radius = 7.0
 [sub_resource type="CircleShape2D" id="CircleShape2D_epypp"]
 radius = 14.0
 
-[node name="Player" type="Area2D" groups=["player"]]
+[node name="Player" type="Area2D" unique_id=1272962705 groups=["player"]]
 collision_layer = 8
 script = ExtResource("1_qhqgy")
 metadata/_edit_group_ = true
 
-[node name="sprite" type="AnimatedSprite2D" parent="."]
+[node name="sprite" type="AnimatedSprite2D" parent="." unique_id=134983695]
 sprite_frames = SubResource("SpriteFrames_0e48y")
 animation = &"player_idle"
 
-[node name="hurtbox" type="CollisionShape2D" parent="." groups=["player"]]
+[node name="hurtbox" type="CollisionShape2D" parent="." unique_id=1298617473]
 shape = SubResource("CircleShape2D_0e48y")
 
-[node name="grazebox" type="CollisionShape2D" parent="."]
+[node name="graze" type="Area2D" parent="." unique_id=1679895396]
+collision_layer = 0
+collision_mask = 0
+
+[node name="grazebox" type="CollisionShape2D" parent="graze" unique_id=1322061896]
 shape = SubResource("CircleShape2D_epypp")

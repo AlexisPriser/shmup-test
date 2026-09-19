@@ -8,12 +8,20 @@
 
 config_version=5
 
+[animation]
+
+compatibility/default_parent_skeleton_in_mesh_instance_3d=true
+
 [application]
 
 config/name="shmup_test"
-run/main_scene="res://node_2d.tscn"
-config/features=PackedStringArray("4.5", "Mobile")
-config/icon="res://icon.svg"
+run/main_scene="res://scenes/core/game_core.tscn"
+config/features=PackedStringArray("4.6", "Mobile")
+config/icon="uid://ccq2760wpdxcx"
+
+[autoload]
+
+gamestate="*uid://bhbhv3e35sct1"
 
 [display]
 
@@ -31,6 +39,7 @@ bullet=""
 enemy_bullet=""
 player_bullet=""
 enemy_shield=""
+metaball_layer=""
 
 [input]
 
@@ -75,12 +84,15 @@ special={
 2d_render/layer_2="player_bullet"
 2d_render/layer_3="enemy"
 2d_render/layer_4="player"
+2d_render/layer_5="meta_balls"
 2d_physics/layer_1="enemy_bullet"
 2d_physics/layer_2="player_bullet"
 2d_physics/layer_3="enemy"
 2d_physics/layer_4="player"
+2d_physics/layer_5="enemy_shield"
 
 [rendering]
 
 textures/canvas_textures/default_texture_filter=0
 renderer/rendering_method="mobile"
+viewport/transparent_background=true

@@ -1,32 +1,47 @@
-[gd_scene load_steps=5 format=3 uid="uid://dy4t5oo5u2lkw"]
+[gd_scene format=3 uid="uid://dy4t5oo5u2lkw"]
 
 [ext_resource type="PackedScene" uid="uid://b2ahafum2y18s" path="res://scenes/enemies/enemy.tscn" id="1_26uu4"]
 [ext_resource type="Script" uid="uid://c5r1c075fui4g" path="res://scenes/enemies/enemy_drill.gd" id="2_twel4"]
 
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_twel4"]
+radius = 9.0
+height = 22.0
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_26uu4"]
-size = Vector2(11.000002, 10.765063)
+size = Vector2(12.103639, 12.110695)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_twel4"]
-size = Vector2(10.8494835, 10.7749)
+size = Vector2(11.900409, 12.120535)
 
-[node name="enemy" instance=ExtResource("1_26uu4")]
+[node name="enemy" unique_id=584759785 instance=ExtResource("1_26uu4")]
 script = ExtResource("2_twel4")
 
-[node name="AnimatedSprite2D" parent="." index="0"]
+[node name="AnimatedSprite2D" parent="." index="0" unique_id=1934673307]
 animation = &"drill"
 autoplay = "drill"
 frame_progress = 0.0
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." index="4" groups=["enemy_shield"]]
-position = Vector2(-4, 6.8983836)
+[node name="hurtbox" parent="." index="1" unique_id=1701361138]
+position = Vector2(0, -7)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_twel4")
+
+[node name="shield" type="Area2D" parent="." index="4" unique_id=217437122 groups=["enemy_shield"]]
+position = Vector2(0, 1)
+collision_layer = 16
+collision_mask = 2
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="shield" index="0" unique_id=1063996653]
+position = Vector2(-4.4999995, 7)
 rotation = 1.5707964
 scale = Vector2(0.99999994, 0.99999994)
 skew = 0.7330383
 shape = SubResource("RectangleShape2D_26uu4")
 
-[node name="CollisionShape2D2" type="CollisionShape2D" parent="." index="5" groups=["enemy_shield"]]
-position = Vector2(3.996344, 7.0296483)
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="shield" index="1" unique_id=91609460]
+position = Vector2(4.4963446, 7.104908)
 rotation = 1.5707964
-scale = Vector2(0.9999998, 0.9999999)
-skew = -0.7330384
+scale = Vector2(0.9999998, 0.99999994)
+skew = -0.7330386
 shape = SubResource("RectangleShape2D_twel4")

@@ -26,6 +26,6 @@ func _process(delta: float) -> void:
 		var targ_pos=summoner.position+Vector2().from_angle(offset_rad+rotation)*offset_dist
 		position=lerp(position,targ_pos,0.05)
 	if Input.is_action_pressed("attack"):
-		var b=util.shoot_bullet(bullet,position,5,dir,600,self,side)
-		b.scale.x-=2*(number%2)
+		var b=util.shoot_bullet(bullet,position,5,dir,10,self,side)
+		b.scale.y-=2*(number%2)
 	pass

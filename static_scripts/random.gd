@@ -17,3 +17,7 @@ static func _random_rad():
 static func _rand_range(r1=0,r2=1):
 	
 	return rng.randf_range(r1,r2)
+	
+static func _pick(choices:Array):
+	var pick=floor(rng.randf()*choices.size())
+	return choices[pick]
