@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://dwyt5whx4r4bw"]
+
+[ext_resource type="Script" uid="uid://dcy2oemacb2v" path="res://scenes/UI/ui_node.gd" id="1_3arrc"]
+
+[node name="UiNode" type="Node2D" unique_id=1836872447]
+script = ExtResource("1_3arrc")
+
+[node name="Label" type="Label" parent="." unique_id=998173494]
+offset_right = 40.0
+offset_bottom = 23.0

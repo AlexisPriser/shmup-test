@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://djru0s0caclbc"]
+
+[ext_resource type="Script" uid="uid://bw0bwipngfbcv" path="res://scenes/core/game_core.gd" id="1_8uf3m"]
+[ext_resource type="Shader" uid="uid://c40aqeotpl148" path="res://scenes/core/game_core.gdshader" id="2_8uf3m"]
+[ext_resource type="PackedScene" uid="uid://dwyt5whx4r4bw" path="res://scenes/UI/UI_node.tscn" id="4_li23e"]
+[ext_resource type="Shader" uid="uid://dcwx56coy3hwi" path="res://shaders/metaball.gdshader" id="5_3msko"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_li23e"]
+shader = ExtResource("5_3msko")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_lv8cl"]
+shader = ExtResource("2_8uf3m")
+
+[node name="game_core" type="Node" unique_id=324185962]
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="." unique_id=1226835270]
+light_mask = 16
+visibility_layer = 16
+material = SubResource("ShaderMaterial_li23e")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stretch = true
+
+[node name="SubViewport" type="SubViewport" parent="SubViewportContainer" unique_id=1343048890 groups=["metaball_layer"]]
+transparent_bg = true
+handle_input_locally = false
+size = Vector2i(640, 360)
+render_target_update_mode = 4
+
+[node name="Node" type="Node" parent="." unique_id=9286889]
+script = ExtResource("1_8uf3m")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1299971699]
+visible = false
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=890968613]
+material = SubResource("ShaderMaterial_lv8cl")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 1, 1, 0)
+
+[node name="UiNode" parent="." unique_id=1836872447 instance=ExtResource("4_li23e")]
+
+[connection signal="ready" from="Node" to="Node" method="_on_ready"]

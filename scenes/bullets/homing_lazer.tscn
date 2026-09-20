@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://dvhw88tbwjwg1"]
+
+[ext_resource type="PackedScene" uid="uid://bln0e8qlm27em" path="res://scenes/bullets/bullet.tscn" id="1_lied6"]
+[ext_resource type="Script" uid="uid://diysvesfifw5h" path="res://scenes/bullets/homing_lazer.gd" id="2_gl7ug"]
+[ext_resource type="PackedScene" uid="uid://c5x6m11f6i753" path="res://scenes/core/smooth_trail.tscn" id="3_2w5gc"]
+
+[node name="bullet" unique_id=1393502393 instance=ExtResource("1_lied6")]
+script = ExtResource("2_gl7ug")
+
+[node name="AnimatedSprite2D" parent="." index="1" unique_id=559374912]
+visible = false
+autoplay = "en_slow_bullet"
+
+[node name="SmoothTrail" parent="." index="3" unique_id=1597226389 instance=ExtResource("3_2w5gc")]
+width = 5.0

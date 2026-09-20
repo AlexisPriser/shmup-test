@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://c5x6m11f6i753"]
+
+[ext_resource type="Script" uid="uid://dyoupu0a4nroh" path="res://scenes/core/smooth_trail.gd" id="1_jrnh2"]
+
+[sub_resource type="Curve" id="Curve_2w5gc"]
+_data = [Vector2(0.04081633, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_2w5gc"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[node name="SmoothTrail" type="Line2D" unique_id=1597226389]
+show_behind_parent = true
+top_level = true
+z_index = -1
+points = PackedVector2Array(0, 0)
+width_curve = SubResource("Curve_2w5gc")
+gradient = SubResource("Gradient_2w5gc")
+begin_cap_mode = 2
+script = ExtResource("1_jrnh2")
+max_length = 100

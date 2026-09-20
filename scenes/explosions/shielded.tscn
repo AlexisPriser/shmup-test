@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://dy3q5qo7rdtia"]
+
+[ext_resource type="PackedScene" uid="uid://c66pdthmlitwi" path="res://scenes/explosions/explosion.tscn" id="1_cq76o"]
+
+[node name="explosion" unique_id=1516116263 instance=ExtResource("1_cq76o")]
+
+[node name="AnimatedSprite2D" parent="." index="0" unique_id=1267717817]
+autoplay = "shielded2"
+frame = 2
+frame_progress = 0.037912924
